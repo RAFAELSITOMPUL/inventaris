@@ -1,0 +1,20 @@
+# Sistem Inventaris Barang
+# .htaccess untuk keamanan
+
+# Lindungi file sensitif
+<FilesMatch "\.(sql|log|env|md)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Lindungi folder includes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^includes/ - [F,L]
+</IfModule>
+
+# Cegah listing direktori
+Options -Indexes
+
+# Charset default
+AddDefaultCharset UTF-8
